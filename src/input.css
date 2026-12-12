@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Noto+Sans&family=PT+Sans&family=Roboto&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* :root {
     --color-primary: #0f172a;
@@ -55,6 +56,342 @@ z-index: 1;
 }
 .img-thumbnail:hover {
 max-width: 100vw;
+}
+
+/* Global streaming theme */
+body.bg-sky-50 {
+  @apply min-h-screen bg-neutral-950 text-neutral-100;
+}
+
+header {
+  @apply sticky top-0 z-20 border-b border-white/10 bg-neutral-950/90 backdrop-blur-md;
+}
+
+header nav {
+  @apply mx-auto max-w-screen-2xl py-4;
+}
+
+header nav > a img {
+  @apply h-10 w-10 rounded-full;
+}
+
+header nav ul a {
+  @apply text-sm font-semibold tracking-normal text-neutral-100 transition-colors duration-200;
+}
+
+header nav ul a:hover,
+header nav ul a:focus-visible {
+  @apply text-red-600;
+}
+
+#darkButton {
+  @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-red-500 shadow-lg transition duration-200;
+}
+
+#darkButton:hover {
+  @apply scale-105 border-red-500 bg-red-600 text-white;
+}
+
+#darkButton:focus-visible {
+  @apply outline-none ring-2 ring-red-500 ring-offset-2 ring-offset-neutral-950;
+}
+
+#darkButton i {
+  @apply text-lg;
+}
+
+#menu-button span {
+  @apply bg-neutral-100;
+}
+
+main > section:first-of-type {
+  @apply relative overflow-hidden;
+  background: radial-gradient(ellipse at 82% 18%, rgb(229 9 20 / 14%), transparent 34%),
+    linear-gradient(180deg, #171717 0%, #101010 85%);
+}
+
+main > section:first-of-type > div {
+  @apply mx-auto max-w-screen-2xl;
+}
+
+main h1,
+main h2,
+main h3 {
+  @apply text-white;
+}
+
+main h1 {
+  @apply max-w-4xl tracking-tight leading-tight;
+}
+
+main > section:first-of-type p {
+  @apply text-neutral-400;
+}
+
+video,
+#player {
+  @apply max-w-full;
+}
+
+video {
+  @apply h-auto rounded-xl border border-white/10 bg-black shadow-2xl;
+}
+
+#videos {
+  @apply mx-auto w-full max-w-screen-2xl px-4;
+}
+
+#videos menu-component,
+menu-component {
+  @apply block w-full;
+}
+
+.pelis-card {
+  @apply transition-transform duration-200;
+}
+
+.video-grid-responsive {
+  @apply grid-flow-row;
+}
+
+.pelis-card:hover {
+  @apply -translate-y-1;
+}
+
+body .pelis-poster {
+  @apply rounded-lg shadow-xl;
+}
+
+.float-pelis {
+  @apply transition-transform duration-200;
+}
+
+.float-pelis:hover {
+  @apply scale-110;
+}
+
+.float-pelis:focus-visible {
+  @apply outline-none ring-4 ring-red-500/60 ring-offset-2 ring-offset-neutral-950;
+}
+
+.my-float-pelis {
+  @apply flex h-full w-full items-center justify-center;
+  margin-top: 0;
+  font-size: 0;
+}
+
+.my-float-pelis::before {
+  content: "▶";
+  @apply text-2xl leading-none;
+}
+
+.pelis-toolbar input,
+.pelis-toolbar select {
+  @apply min-h-11 rounded-lg border border-white/15 bg-neutral-900 px-4 py-2 text-sm text-neutral-100 shadow-sm transition;
+}
+
+.pelis-toolbar input::placeholder {
+  @apply text-neutral-500;
+}
+
+.pelis-toolbar input:focus-visible,
+.pelis-toolbar select:focus-visible {
+  @apply border-red-500 outline-none ring-2 ring-red-500/30;
+}
+
+.pelis-toolbar select option {
+  @apply bg-neutral-900 text-neutral-100;
+}
+
+.pelis-contador {
+  @apply text-sm font-medium text-neutral-400;
+}
+
+.pelis-titulo {
+  @apply mt-2 text-sm font-medium leading-snug text-neutral-100;
+}
+
+.pelis-card-link:hover .pelis-titulo,
+.pelis-card-link:focus-visible .pelis-titulo {
+  @apply text-red-400;
+}
+
+.pelis-vacio {
+  @apply rounded-lg bg-neutral-900 px-5 py-8 text-center text-neutral-300;
+}
+
+body .pelis-card.is-active .pelis-poster {
+  @apply ring-2 ring-red-600;
+}
+
+body .pelis-info:hover {
+  @apply bg-red-600 text-white;
+}
+
+body .pelis-modal {
+  @apply rounded-xl bg-neutral-900;
+}
+
+#video_navigation img {
+  @apply transition duration-200;
+}
+
+#video_navigation a:hover img {
+  @apply scale-105 brightness-110;
+}
+
+#toggle-dynamic-gallery,
+#load-more-btn {
+  @apply rounded-md border-0 bg-red-600 text-white transition duration-200;
+}
+
+#toggle-dynamic-gallery:hover,
+#load-more-btn:hover {
+  @apply -translate-y-px bg-red-700;
+}
+
+footer {
+  @apply mt-12 border-t border-white/10 px-4 py-6 text-neutral-400;
+}
+
+@media (max-width: 767px) {
+  header nav {
+    @apply px-5;
+  }
+
+  #menu:not(.hidden) {
+    @apply absolute left-4 right-4 top-full z-20 h-auto w-auto rounded-xl border border-white/10 bg-neutral-900 shadow-2xl;
+  }
+
+  #menu ul {
+    @apply h-auto gap-4;
+  }
+}
+
+html.dark {
+  @apply scheme-dark;
+}
+
+html:not(.dark) {
+  @apply scheme-light;
+}
+
+html:not(.dark) body.bg-sky-50 {
+  @apply bg-slate-50 text-slate-900;
+}
+
+html:not(.dark) header {
+  @apply border-slate-200 bg-white/90;
+}
+
+html:not(.dark) header nav ul a,
+html:not(.dark) #menu a {
+  @apply text-slate-700;
+}
+
+html:not(.dark) header nav ul a:hover,
+html:not(.dark) header nav ul a:focus-visible {
+  @apply text-red-600;
+}
+
+html:not(.dark) #darkButton {
+  @apply border-slate-300 bg-white text-amber-500 shadow-sm;
+}
+
+html:not(.dark) #darkButton:hover {
+  @apply border-amber-400 bg-amber-400 text-slate-950;
+}
+
+html:not(.dark) #darkButton:focus-visible {
+  @apply ring-amber-400 ring-offset-white;
+}
+
+html:not(.dark) #menu-button span {
+  @apply bg-slate-900;
+}
+
+html:not(.dark) main > section:first-of-type {
+  background: radial-gradient(ellipse at 82% 18%, rgb(229 9 20 / 8%), transparent 34%),
+    linear-gradient(180deg, #fff 0%, #f1f5f9 85%);
+}
+
+html:not(.dark) main h1,
+html:not(.dark) main h2,
+html:not(.dark) main h3 {
+  @apply text-slate-900;
+}
+
+html:not(.dark) main > section:first-of-type p {
+  @apply text-slate-600;
+}
+
+html:not(.dark) video {
+  @apply border-slate-300 shadow-lg;
+}
+
+html:not(.dark) body .pelis-catalogo {
+  @apply text-slate-900;
+}
+
+html:not(.dark) .pelis-toolbar input,
+html:not(.dark) .pelis-toolbar select {
+  @apply border-slate-300 bg-white text-slate-900;
+}
+
+html:not(.dark) .pelis-toolbar input::placeholder {
+  @apply text-slate-500;
+}
+
+html:not(.dark) .pelis-toolbar input:focus-visible,
+html:not(.dark) .pelis-toolbar select:focus-visible {
+  @apply border-red-600 ring-red-600/25;
+}
+
+html:not(.dark) .pelis-toolbar select option {
+  @apply bg-white text-slate-900;
+}
+
+html:not(.dark) .pelis-contador {
+  @apply text-slate-600;
+}
+
+html:not(.dark) .pelis-titulo {
+  @apply text-slate-900;
+}
+
+html:not(.dark) .pelis-card-link:hover .pelis-titulo,
+html:not(.dark) .pelis-card-link:focus-visible .pelis-titulo {
+  @apply text-red-700;
+}
+
+html:not(.dark) .pelis-vacio {
+  @apply bg-white text-slate-700;
+}
+
+html:not(.dark) body .pelis-modal {
+  @apply bg-white text-slate-900 shadow-2xl;
+}
+
+html:not(.dark) body .pelis-modal-titulo {
+  @apply text-slate-900;
+}
+
+html:not(.dark) footer {
+  @apply border-slate-200 text-slate-600;
+}
+
+@media (max-width: 767px) {
+  html:not(.dark) #menu:not(.hidden) {
+    @apply border-slate-200 bg-white shadow-xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply scroll-auto !transition-none;
+  }
 }
 
 

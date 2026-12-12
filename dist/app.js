@@ -39,28 +39,34 @@ window.onresize = function () {
 
 const darkButton = document.querySelector('#darkButton');
 
-darkButton.addEventListener('click', function () {
-  // if set via local storage previously
-  if (localStorage.getItem('color-theme')) {
-    if (localStorage.getItem('color-theme') === 'light') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('color-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('color-theme', 'light');
-    }
+if (darkButton) {
+  const themeRoot = document.documentElement;
+  const themeIcon = darkButton.querySelector('i');
 
-    // if NOT set via local storage previously
-  } else {
-    if (document.documentElement.classList.contains('dark')) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('color-theme', 'light');
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('color-theme', 'dark');
+  function updateThemeButton() {
+    const isDark = themeRoot.classList.contains('dark');
+    const nextTheme = isDark ? 'claro' : 'oscuro';
+
+    darkButton.setAttribute('aria-label', `Cambiar al tema ${nextTheme}`);
+    darkButton.setAttribute('aria-pressed', String(isDark));
+    darkButton.title = `Cambiar al tema ${nextTheme}`;
+
+    if (themeIcon) {
+      themeIcon.classList.toggle('bi-sun-fill', isDark);
+      themeIcon.classList.toggle('bi-moon-stars-fill', !isDark);
     }
   }
-});
+
+  updateThemeButton();
+
+  darkButton.addEventListener('click', function () {
+    const useDarkTheme = !themeRoot.classList.contains('dark');
+
+    themeRoot.classList.toggle('dark', useDarkTheme);
+    localStorage.setItem('color-theme', useDarkTheme ? 'dark' : 'light');
+    updateThemeButton();
+  });
+}
 
 /*AOS ANIMATION*/
 
