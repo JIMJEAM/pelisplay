@@ -47,15 +47,13 @@
   border-radius: 10px;
 }
 
-.img-thumbnail:hover {
-transform: scale(1.5);
+.img-thumbnail {
+  @apply block aspect-video w-full rounded-lg border border-white/10 object-cover transition duration-200;
 }
-.img-thumbnail:hover {
-position: relative;
-z-index: 1;
-}
-.img-thumbnail:hover {
-max-width: 100vw;
+
+body main menu-component img.img-thumbnail:hover {
+  @apply relative z-10 scale-[1.03] shadow-2xl;
+  max-width: 100%;
 }
 
 /* Global streaming theme */
@@ -105,13 +103,13 @@ header nav ul a:focus-visible {
 }
 
 main > section:first-of-type {
-  @apply relative overflow-hidden;
+  @apply relative my-8 flex flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 px-4 py-6 shadow-2xl md:my-10 md:px-8 md:py-10;
   background: radial-gradient(ellipse at 82% 18%, rgb(229 9 20 / 14%), transparent 34%),
     linear-gradient(180deg, #171717 0%, #101010 85%);
 }
 
 main > section:first-of-type > div {
-  @apply mx-auto max-w-screen-2xl;
+  @apply mx-auto w-full max-w-screen-2xl;
 }
 
 main h1,
@@ -120,12 +118,12 @@ main h3 {
   @apply text-white;
 }
 
-main h1 {
-  @apply max-w-4xl tracking-tight leading-tight;
+main > section:first-of-type h1 {
+  @apply mb-4 max-w-4xl text-3xl font-bold tracking-tight leading-tight md:text-5xl;
 }
 
 main > section:first-of-type p {
-  @apply text-neutral-400;
+  @apply text-base leading-relaxed text-neutral-400 md:text-lg;
 }
 
 video,
@@ -137,6 +135,24 @@ video {
   @apply h-auto rounded-xl border border-white/10 bg-black shadow-2xl;
 }
 
+body main #player {
+  @apply !w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl;
+}
+
+body main #player > div {
+  @apply max-w-full;
+}
+
+body main #videoPlayer,
+body main video {
+  @apply h-auto max-h-[78vh] w-full rounded-xl border border-white/10 bg-black object-contain shadow-2xl;
+  aspect-ratio: 16 / 9;
+}
+
+body main span[style*="width: 100vw"] {
+  @apply !w-full flex-wrap justify-center rounded-lg bg-white/5 px-4 py-3 text-center text-sm leading-relaxed text-neutral-300;
+}
+
 #videos {
   @apply mx-auto w-full max-w-screen-2xl px-4;
 }
@@ -144,6 +160,44 @@ video {
 #videos menu-component,
 menu-component {
   @apply block w-full;
+}
+
+body main menu-component.grid {
+  @apply !mx-auto !block w-full max-w-screen-2xl px-4;
+}
+
+body main menu-component.grid > nav.flex-container {
+  @apply grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6;
+}
+
+body main menu-component.grid nav.flex-container nav {
+  display: contents;
+}
+
+body main menu-component.grid a {
+  @apply block min-w-0 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 shadow-lg transition duration-200;
+}
+
+body main menu-component.grid a:hover,
+body main menu-component.grid a:focus-visible {
+  @apply -translate-y-1 scale-[1.02] border-red-500 shadow-2xl;
+}
+
+body main #video_navigation {
+  @apply grid grid-cols-2 grid-flow-row gap-3 p-0 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6;
+  grid-row: auto;
+}
+
+body main #video_navigation li {
+  @apply min-w-0 overflow-hidden rounded-lg;
+}
+
+body main #video_navigation img {
+  @apply aspect-[2/3] h-auto w-full rounded-lg object-cover ring-1 ring-white/10 transition duration-200;
+}
+
+body main #video_navigation a:hover img {
+  @apply scale-105 brightness-110;
 }
 
 .pelis-card {
@@ -311,6 +365,7 @@ html:not(.dark) #menu-button span {
 }
 
 html:not(.dark) main > section:first-of-type {
+  @apply border-slate-200;
   background: radial-gradient(ellipse at 82% 18%, rgb(229 9 20 / 8%), transparent 34%),
     linear-gradient(180deg, #fff 0%, #f1f5f9 85%);
 }
@@ -323,6 +378,29 @@ html:not(.dark) main h3 {
 
 html:not(.dark) main > section:first-of-type p {
   @apply text-slate-600;
+}
+
+html:not(.dark) body main #player,
+html:not(.dark) body main #videoPlayer,
+html:not(.dark) body main video {
+  @apply border-slate-300;
+}
+
+html:not(.dark) body main span[style*="width: 100vw"] {
+  @apply bg-slate-200/70 text-slate-700;
+}
+
+html:not(.dark) body main #video_navigation img {
+  @apply ring-slate-300;
+}
+
+html:not(.dark) body main menu-component.grid a {
+  @apply border-slate-200 bg-white shadow-md;
+}
+
+html:not(.dark) body main menu-component.grid a:hover,
+html:not(.dark) body main menu-component.grid a:focus-visible {
+  @apply border-red-500;
 }
 
 html:not(.dark) video {
