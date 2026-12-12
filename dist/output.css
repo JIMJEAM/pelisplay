@@ -1169,10 +1169,20 @@ body main #video_navigation a:hover img {
   --tw-translate-y: calc(var(--spacing) * -1);
   translate: var(--tw-translate-x) var(--tw-translate-y);
 }
+body .pelis-card:hover {
+  --tw-translate-y: calc(var(--spacing) * 0);
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+}
 body .pelis-poster {
   border-radius: var(--radius-lg);
   --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+body .pelis-info {
+  z-index: 10;
+  height: calc(var(--spacing) * 10);
+  width: calc(var(--spacing) * 10);
+  cursor: pointer;
 }
 .float-pelis {
   transition-property: transform, translate, scale, rotate;
@@ -1291,6 +1301,7 @@ body .pelis-card.is-active .pelis-poster {
 body .pelis-info:hover {
   background-color: var(--color-red-600);
   color: var(--color-white);
+  transform: none;
 }
 body .pelis-modal {
   border-radius: var(--radius-xl);

@@ -212,8 +212,16 @@ body main #video_navigation a:hover img {
   @apply -translate-y-1;
 }
 
+body .pelis-card:hover {
+  @apply translate-y-0;
+}
+
 body .pelis-poster {
   @apply rounded-lg shadow-xl;
+}
+
+body .pelis-info {
+  @apply z-10 h-10 w-10 cursor-pointer;
 }
 
 .float-pelis {
@@ -280,6 +288,7 @@ body .pelis-card.is-active .pelis-poster {
 
 body .pelis-info:hover {
   @apply bg-red-600 text-white;
+  transform: none;
 }
 
 body .pelis-modal {
